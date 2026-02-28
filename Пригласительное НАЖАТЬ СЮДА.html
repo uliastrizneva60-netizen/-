@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Юлия & Данил — 28.08.2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Cormorant+Garamond:wght@300;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+body {margin:0;background:#f6efe9;font-family:'Cormorant Garamond',serif;color:#5a4a42;overflow-x:hidden;}
+.hero {height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(rgba(246,239,233,0.85),rgba(246,239,233,0.85)),url('love1.jpg') center/cover;}
+h1 {font-family:'Great Vibes',cursive;font-size:90px;margin:0;color:#b76e79;}
+.subtitle {font-size:24px;margin-top:20px;letter-spacing:2px;}
+.open-btn {margin-top:40px;padding:15px 35px;border:1px solid #b76e79;background:none;font-size:16px;cursor:pointer;transition:0.4s;}
+.open-btn:hover {background:#b76e79;color:white;}
+section {padding:100px 20px;text-align:center;max-width:900px;margin:auto;}
+h2 {font-size:40px;margin-bottom:40px;color:#b76e79;}
+.photos {display:flex;flex-wrap:wrap;gap:25px;justify-content:center;}
+.photos img {width:320px;border-radius:20px;box-shadow:0 25px 50px rgba(0,0,0,0.15);}
+.timer {font-size:22px;margin-top:20px;}
+.rsvp input, .rsvp textarea {width:100%;padding:12px;margin:10px 0;border:1px solid #d8c3b9;background:#fffaf7;}
+.rsvp button {padding:12px 30px;background:#b76e79;color:white;border:none;cursor:pointer;}
+footer {padding:60px;text-align:center;font-size:14px;background:#efe2d9;}
+.fade {opacity:0;transform:translateY(40px);transition:1.2s;}
+.fade.visible {opacity:1;transform:translateY(0);}
+.music-btn {position:fixed;bottom:25px;right:25px;background:#b76e79;color:white;border:none;padding:12px 20px;border-radius:30px;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Музыка</button>
+
+<div class="hero">
+<h1>Юлия & Данил</h1>
+<div class="subtitle">28 августа 2026 · 15:00 · г. Феодосия</div>
+<button class="open-btn" onclick="scrollToContent()">Открыть приглашение</button>
+</div>
+
+<section class="fade">
+<h2>Наша история</h2>
+<p>
+Когда-то судьба тихо писала сценарий нашей встречи.
+Из случайности родилась любовь,
+из любви — уверенность,
+а из уверенности — решение провести жизнь вместе.
+</p>
+<div class="photos">
+<img src="child_yulia.jpg">
+<img src="child_danil.jpg">
+</div>
+</section>
+
+<section class="fade">
+<h2>День свадьбы</h2>
+<p>
+15:00 — Торжественная регистрация<br><br>
+Банкет — в том же месте<br><br>
+Мы будем счастливы разделить этот день с вами.
+</p>
+<div class="timer" id="countdown"></div>
+</section>
+
+<section class="fade">
+<h2>Дресс-код</h2>
+<p>
+Мы будем рады видеть вас в благородных оттенках:
+пыльная роза, шампань, терракота, оливковый,
+лаванда, карамель.
+Просим избегать черного и белого.
+</p>
+</section>
+
+<section class="fade rsvp">
+<h2>Подтвердите присутствие</h2>
+<input type="text" placeholder="Ваше имя">
+<input type="tel" placeholder="Телефон">
+<textarea placeholder="Будете ли вы присутствовать?"></textarea>
+<button>Отправить</button>
+</section>
+
+<footer>
+С любовью, Юлия и Данил 🤍
+</footer>
+
+<script>
+function scrollToContent(){
+window.scrollTo({top:window.innerHeight,behavior:'smooth'});
+document.getElementById("music").play();
+}
+
+function toggleMusic(){
+const music=document.getElementById("music");
+if(music.paused){music.play();}else{music.pause();}
+}
+
+const weddingDate = new Date("Aug 28, 2026 15:00:00").getTime();
+setInterval(()=>{
+const now=new Date().getTime();
+const distance=weddingDate-now;
+const days=Math.floor(distance/(1000*60*60*24));
+const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+document.getElementById("countdown").innerHTML=`До свадьбы осталось: ${days} дней ${hours} часов`;
+},1000);
+
+const faders=document.querySelectorAll('.fade');
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){entry.target.classList.add('visible');}
+});
+});
+faders.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
